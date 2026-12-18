@@ -14,7 +14,9 @@
         Dim orario As String
         Dim totale As Decimal
         Dim saldo_recycler As Decimal
+        Dim dettaglio_recycler As String
         Dim saldo_stacker As Decimal
+        Dim dettaglio_stacker As String
         Dim errori As String
     End Structure
 
@@ -103,7 +105,7 @@
 
         Dim myDB As New ClsDatabase(False)
 
-        qs = "SELECT saldo, total_stacker, total_recycler, ora FROM Webs.dbo._CasseLog "
+        qs = "SELECT saldo, total_stacker, total_recycler, detail_recycler, detail_stacker, ora FROM Webs.dbo._CasseLog "
         qs &= " WHERE idcassa=" & req.idCassa.ToString
         qs &= " AND " & Cls_GF.Scrivi_Intervallo_Date_Query(myDB, "data", dta_rif, dta_rif)
         qs &= " ORDER BY data DESC, ora DESC "
@@ -119,6 +121,8 @@
                 resp.totale = ClsLeggiCampi.Leggi_Decimal(.Item("saldo"))
                 resp.saldo_stacker = ClsLeggiCampi.Leggi_Decimal(.Item("total_stacker"))
                 resp.saldo_recycler = ClsLeggiCampi.Leggi_Decimal(.Item("total_recycler"))
+                resp.dettaglio_stacker = ClsLeggiCampi.Leggi_Text(.Item("detail_stacker"))
+                resp.dettaglio_recycler = ClsLeggiCampi.Leggi_Text(.Item("detail_recycler"))
             End With
 
         Else
@@ -127,6 +131,8 @@
             resp.orario = "nessun dato presente per la richiesta"
             resp.saldo_recycler = 0
             resp.saldo_stacker = 0
+            resp.dettaglio_recycler = ""
+            resp.dettaglio_stacker = ""
         End If
 
         resp.errori = ""
