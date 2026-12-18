@@ -6,6 +6,7 @@ Imports System.Data
 Imports System.Collections.Generic
 Imports System.Net
 Imports System.IO
+Imports System.IdentityModel.Tokens
 #End Region
 
 ' Valore - errore 0018
@@ -733,7 +734,7 @@ Public Class Cls_GF
         Return ret
     End Function
 
-    
+
 
     Public Shared Function Data_Stringa(ByVal data_rif As Date) As String
         Return data_rif.ToString("dd/MM/yyyy")
@@ -964,7 +965,7 @@ Public Class Cls_GF
 
 
             Case ClsDatabase.TipoOLESQL
-                ret = " " & nome_campo & ">='" & ClsScriviCampi.Scrivi_Date_Sql(da_data) & "' AND " & nome_campo & " <'" & ClsScriviCampi.Scrivi_Date_Sql(a_data) & "' "
+                ret = " " & nome_campo & ">='" & ClsScriviCampi.Scrivi_Date_SQL(da_data) & "' AND " & nome_campo & " <'" & ClsScriviCampi.Scrivi_Date_SQL(a_data) & "' "
         End Select
         Return ret
     End Function
@@ -1640,6 +1641,20 @@ Public Class Cls_GF
         ret = aa & "-" & mm & "-" & gg
 
         Return ret
+    End Function
+
+    Public Shared Function Converti_Data_AAAAMMGG_a_DataITA(ByVal strDataSQL$) As String
+        If strDataSQL.Contains("-") Then strDataSQL = strDataSQL.Replace("-", "")
+        Dim gg%, mm%, aa%
+        Try
+            Integer.TryParse(Sinistra(strDataSQL, 4), aa)
+            Integer.TryParse(strDataSQL.Substring(4, 2), mm)
+            Integer.TryParse(Destra(strDataSQL, 2), gg)
+
+            Return Cls_GF.Data_Stringa(Cls_GF.Crea_Data(gg, mm, aa))
+        Catch ex As Exception
+            Return String.Empty
+        End Try
     End Function
 
     Public Shared Function Converti_Data_Stringa_GGMM(ByVal Giorno As Integer, Mese As Integer) As String
